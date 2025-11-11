@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portal FESC — Versión Accesible</title>
+  <meta name="description" content="Versión accesible de una sección del portal FESC: admisiones / contacto. Cumple pautas WCAG y buenas prácticas de usabilidad.">
+
+  <!-- Fav icon simple -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
+  <style>
+    :root{
+      --bg: #0f1724; /* dark navy */
+      --surface: #0b1220;
+      --card: #0f1a2b;
+      --muted: #9aa6b2;
+      --accent: #06b6d4; /* cyan */
+      --accent-2: #8b5cf6; /* violet */
+      --success: #16a34a;
+      --danger: #ef4444;
+      --text: #e6eef6;
+      --max-width: 980px;
+      --radius: 12px;
+      --focus: 3px solid #ffd54a;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    /* Reset minimal */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:linear-gradient(180deg,var(--bg),#071021 80%); color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; line-height:1.4;
+      display:flex; align-items:flex-start; justify-content:center; padding:2rem 1rem; font-size:16px;
+    }
+
+    /* Layout */
+    .wrap{width:100%; max-width:var(--max-width)}
+    header.site-header{display:flex; gap:1rem; align-items:center; justify-content:space-between; margin-bottom:1.25rem}
+    .brand{display:flex; gap:.75rem; align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2)); font-weight:700}
+    h1.logo-title{font-size:1.25rem;margin:0}
+    p.logo-sub{margin:0;color:var(--muted);font-size:.9rem}
+
+    nav.primary{display:flex; gap:.5rem; align-items:center}
+    .nav-link{background:transparent;border:0;color:var(--text);padding:.5rem .75rem;border-radius:8px;text-decoration:none;font-weight:600}
+    .nav-link:focus{outline:var(--focus)}
+    .nav-link[aria-current="page"]{box-shadow:inset 0 -2px 0 0 var(--accent); color:var(--accent)}
+
+    main{display:grid; grid-template-columns: 1fr 360px; gap:1rem}
+    @media (max-width:900px){main{grid-template-columns:1fr} .aside{order:2}}
+
+    .hero{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:1rem;border-radius:var(--radius)}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005)); padding:1rem;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+
+    /* Skip link visible on focus */
+    .skip-link{position:absolute;left:1rem;top:1rem;background:#fff;color:#111;padding:.5rem .75rem;border-radius:6px;z-index:999;transform:translateY(-120%);transition:transform .18s}
+    .skip-link:focus{transform:translateY(0)}
+
+    h2{margin:0 0 .5rem}
+    p.lead{color:var(--muted);margin-top:0}
+
+    /* Form */
+    form .row{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.75rem}
+    label{font-weight:600}
+    input[type="text"], input[type="email"], textarea, select{width:100%;padding:.6rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text)}
+    textarea{min-height:100px}
+    input:focus, textarea:focus, select:focus{outline:none; box-shadow:0 0 0 4px rgba(6,182,212,0.12); border-color:var(--accent)}
+    .help{font-size:.9rem;color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem .9rem;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04202a;font-weight:700;cursor:pointer}
+    .btn:focus{outline:var(--focus)}
+
+    /* Table */
+    table{width:100%;border-collapse:collapse;margin-top:.5rem}
+    th,td{padding:.5rem .6rem;border-bottom:1px dashed rgba(255,255,255,0.04);text-align:left}
+    th{font-weight:700}
+
+    /* Accessible focus-visible for keyboard users */
+    :focus:not(:focus-visible){outline:none}
+
+    /* Footer */
+    footer{margin-top:1rem;padding-top:1rem;color:var(--muted);font-size:.9rem}
+
+    /* Visually-hidden helper */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Small accessibility panel */
+    .aside .prefs{display:flex;flex-direction:column;gap:.6rem}
+    .contrast-toggle{display:flex;align-items:center;gap:.5rem}
+
+    /* validation styles */
+    .error{color:var(--danger);font-weight:700}
+    .success{color:var(--success);font-weight:700}
+
+    /* keyboard hint */
+    .kbhint{font-size:.85rem;color:var(--muted)}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+  <div class="wrap">
+
+    <header class="site-header" role="banner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">F</div>
+        <div>
+          <h1 class="logo-title">Portal FESC — Accesible</h1>
+          <p class="logo-sub">Admisiones · Biblioteca · Estudiantes</p>
+        </div>
+      </div>
+
+      <nav class="primary" role="navigation" aria-label="Navegación principal">
+        <a class="nav-link" href="#admisiones" aria-current="page">Admisiones</a>
+        <a class="nav-link" href="#estudiantes">Portal Estudiantes</a>
+        <a class="nav-link" href="#biblioteca">Biblioteca</a>
+        <a class="nav-link" href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main id="main" role="main" aria-label="Contenido principal">
+
+      <!-- Left column: contenido principal -->
+      <section class="hero card" aria-labelledby="hero-title">
+        <h2 id="hero-title">Bienvenido al Portal FESC — Versión accesible</h2>
+        <p class="lead">Esta demo muestra una sección de admisiones y contacto implementada con buenas prácticas de accesibilidad y usabilidad: semántica, navegación por teclado, etiquetas asociadas, controles con estados ARIA y validación accesible.</p>
+
+        <!-- Imagen con alt descriptivo -->
+        <figure>
+          <img src="portada.jpg" alt="Estudiantes consultando información en la oficina de admisiones" style="width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin-top:.75rem">
+          <figcaption class="help">Oficina de admisiones — imagen descriptiva para usuarios de lectores de pantalla.</figcaption>
+        </figure>
+
+        <!-- Sección de admisiones -->
+        <article id="admisiones" class="card" aria-labelledby="adm-title" style="margin-top:1rem">
+          <h3 id="adm-title">Admisiones</h3>
+          <p>Información sobre fechas, requisitos y procesos. A continuación un resumen de las mejores opciones de admisión.</p>
+
+          <!-- Tabla simple con caption y scope -->
+          <table aria-describedby="tabla-desc">
+            <caption id="tabla-desc">Opciones de admisión y plazos</caption>
+            <thead>
+              <tr>
+                <th scope="col">Programa</th>
+                <th scope="col">Cupos</th>
+                <th scope="col">Plazo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ingeniería de software</td>
+                <td>50</td>
+                <td>15 de diciembre, 2025</td>
+              </tr>
+              <tr>
+                <td>Hoteleria y Turismo</td>
+                <td>40</td>
+                <td>10 de diciembre, 2025</td>
+              </tr>
+              <tr>
+                <td>Diseño gráfico</td>
+                <td>30</td>
+                <td>20 de diciembre, 2025</td>
+              </tr>
+            </tbody>
+          </table>
+
+        </article>
+
+        <!-- Sección de biblioteca simple -->
+        <section id="biblioteca" class="card" aria-labelledby="bib-title" style="margin-top:1rem">
+          <h3 id="bib-title">Biblioteca digital</h3>
+          <p>Acceso a recursos digitales: descargas, búsqueda y catálogos accesibles.</p>
+          <p class="kbhint">Consejo: presiona <kbd>Tab</kbd> para navegar por los enlaces y campos de formulario.</p>
+
+          <ul>
+            <li><a href="#" class="nav-link">Catálogo en línea (HTML semántico)</a></li>
+            <li><a href="#" class="nav-link">Recursos descargables (PDF accesible)</a></li>
+            <li><a href="#" class="nav-link">Ayuda para lectores de pantalla</a></li>
+          </ul>
+        </section>
+
+        <!-- Formulario: admisión / contacto -->
+        <section id="contacto" class="card" aria-labelledby="contact-title" style="margin-top:1rem">
+          <h3 id="contact-title">Formulario de contacto — Solicitud de información</h3>
+          <p class="help">Los campos marcados con <span aria-hidden="true">*</span><span class="sr-only"> campo obligatorio</span> son obligatorios.</p>
+
+          <form id="contactForm" novalidate aria-describedby="form-status">
+            <div class="row">
+              <label for="name">Nombre completo <span aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" required aria-required="true" aria-describedby="name-desc">
+              <div id="name-desc" class="help">Escriba su nombre tal como aparece en documentos oficiales.</div>
+            </div>
+
+            <div class="row">
+              <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" required aria-required="true" aria-describedby="email-desc">
+              <div id="email-desc" class="help">Ejemplo: usuario@dominio.com</div>
+            </div>
+
+            <div class="row">
+              <label for="program">Programa de interés</label>
+              <select id="program" name="program" aria-describedby="program-desc">
+                <option value="">-- Seleccione --</option>
+                <option value="sis">Ingeniería de software</option>
+                <option value="edu">Hoteleria y turismo</option>
+                <option value="design">Diseño gráfico</option>
+              </select>
+              <div id="program-desc" class="help">Selecciona el programa al que deseas aplicar.</div>
+            </div>
+
+            <div class="row">
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="message" aria-describedby="message-desc"></textarea>
+              <div id="message-desc" class="help">Indica cualquier duda o información adicional.</div>
+            </div>
+
+            <div class="row">
+              <button class="btn" type="submit" id="submitBtn">Enviar solicitud</button>
+            </div>
+
+            <div id="form-status" role="status" aria-live="polite" class="help"></div>
+          </form>
+        </section>
+
+      </section>
+
+      <!-- Right column: aside with accessibility controls and instructions -->
+      <aside class="aside" role="complementary" aria-labelledby="side-title">
+        <div class="card" style="padding:.9rem">
+          <h3 id="side-title">Panel de accesibilidad</h3>
+          <p class="help">Herramientas y atajos para mejorar la experiencia.</p>
+
+          <div class="prefs">
+            <div class="contrast-toggle">
+              <label for="highContrast">Alta legibilidad</label>
+              <input id="highContrast" type="checkbox" aria-checked="false">
+            </div>
+
+            <button id="skipToForm" class="nav-link" style="padding:.5rem" aria-controls="contactForm">Saltar al formulario</button>
+
+            <div>
+              <p class="help">Validación accesible:</p>
+              <ul>
+                <li>Etiquetas asociadas</li>
+                <li>Mensajes con <code>aria-live</code></li>
+                <li>Navegación por teclado</li>
+              </ul>
+            </div>
+
+            <div style="margin-top:.5rem">
+              <p class="help">Pruebas sugeridas:</p>
+              <ol>
+                <li>Usar la herramienta WAVE (wave.webaim.org)</li>
+                <li>Probar con lector de pantalla (NVDA / VoiceOver)</li>
+                <li>Probar solo teclado (Tab / Shift+Tab / Enter)</li>
+              </ol>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1rem;padding:.9rem">
+          <h3>Contacto rápido</h3>
+          <p class="help">Teléfono: <a href="tel:+571234567890" style="color:var(--accent)">+57 3122587564</a></p>
+          <p class="help">Correo: <a href="mailto:admisiones@fesc.edu.co" style="color:var(--accent)">admisiones@fesc.edu.co</a></p>
+        </div>
+
+      </aside>
+
+    </main>
+
+    <footer role="contentinfo">
+      <p>Demo creada por: Diego Villamizar, siguiendo WCAG y buenas prácticas de usabilidad. <span aria-hidden="true">•</span> Navegable con teclado y con mensajes accesibles.</p>
+      <p class="help">© FESC — Versión accesible (práctica)</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Accessibility-first JS: form validation and small interactions
+    (function(){
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('form-status');
+      const submitBtn = document.getElementById('submitBtn');
+      const skipToForm = document.getElementById('skipToForm');
+      const highContrast = document.getElementById('highContrast');
+
+      // Skip to form button: moves focus
+      skipToForm.addEventListener('click', function(){
+        document.getElementById('name').focus();
+      });
+
+      // High contrast toggle: applies class to body
+      highContrast.addEventListener('change', function(){
+        if(this.checked){
+          document.body.style.background = '#ffffff';
+          document.body.style.color = '#0b1220';
+          document.querySelectorAll('.card').forEach(c=> c.style.background = '#ffffff');
+          this.setAttribute('aria-checked','true');
+        } else {
+          document.body.style.background = '';
+          document.body.style.color = '';
+          document.querySelectorAll('.card').forEach(c=> c.style.background = '');
+          this.setAttribute('aria-checked','false');
+        }
+      });
+
+      // Utility: show message in status with polite aria-live
+      function showStatus(msg, type){
+        status.textContent = msg;
+        status.className = type === 'error' ? 'error' : 'success';
+      }
+
+      // Basic accessible validation
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        // Clear previous
+        status.textContent = '';
+
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+
+        const errors = [];
+        if(!name) errors.push({field:'name', msg:'El nombre es obligatorio.'});
+        if(!email) errors.push({field:'email', msg:'El correo es obligatorio.'});
+        else if(!/^\S+@\S+\.\S+$/.test(email)) errors.push({field:'email', msg:'Correo con formato inválido.'});
+
+        // If errors, announce and focus first invalid
+        if(errors.length){
+          showStatus(errors[0].msg,'error');
+          const el = document.getElementById(errors[0].field);
+          el.setAttribute('aria-invalid','true');
+          el.focus();
+          return;
+        }
+
+        // Simulate successful submission — in real app do fetch
+        showStatus('Solicitud enviada. Te contactaremos pronto.','success');
+        form.reset();
+        submitBtn.focus();
+      });
+
+      // Keyboard accessibility: show outline for keyboard users
+      function handleFirstTab(e) {
+        if (e.key === 'Tab') {
+          document.documentElement.classList.add('user-is-tabbing');
+          window.removeEventListener('keydown', handleFirstTab);
+        }
+      }
+      window.addEventListener('keydown', handleFirstTab);
+
+    })();
+  </script>
+
+</body>
+</html>
